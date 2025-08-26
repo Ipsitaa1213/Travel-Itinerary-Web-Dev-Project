@@ -1,0 +1,61 @@
+<div class="signup-container">
+    <header>
+        <div class="nav__logo">
+            <a routerLink="/home" class="logo">Chala<span>Jibaa</span></a>
+        </div>
+    </header>
+    <div class="wrapper">
+        <h1>Sign Up</h1>
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" id="signup-form">
+            <div class="input-box">
+                <input type="text" formControlName="firstName" placeholder="First Name">
+                <i class='bx bxs-user'></i>
+                <div *ngIf="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid" class="error-message">
+                    First name is required
+                </div>
+            </div>
+            <div class="input-box">
+                <input type="text" formControlName="lastName" placeholder="Last Name">
+                <i class='bx bxs-user'></i>
+                <div *ngIf="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid" class="error-message">
+                    Last name is required
+                </div>
+            </div>
+            <div class="input-box">
+                <input type="email" formControlName="email" placeholder="Email">
+                <i class='bx bxs-envelope'></i>
+                <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" class="error-message">
+                    Please enter a valid email
+                </div>
+            </div>
+            <div class="input-box">
+                <input type="tel" formControlName="phone" placeholder="Phone Number">
+                <i class='bx bxs-phone'></i>
+                <div *ngIf="signupForm.get('phone')?.touched && signupForm.get('phone')?.invalid" class="error-message">
+                    Please enter a valid 10-digit phone number
+                </div>
+            </div>
+            <div class="input-box">
+                <input type="password" formControlName="password" placeholder="Create Password">
+                <i class='bx bxs-lock-alt'></i>
+                <div *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid" class="error-message">
+                    Password must be at least 6 characters
+                </div>
+            </div>
+            <div class="input-box">
+                <input type="password" formControlName="confirmPassword" placeholder="Confirm Password">
+                <i class='bx bxs-lock-alt'></i>
+                <div *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.hasError('mismatch')" class="error-message">
+                    Passwords do not match
+                </div>
+            </div>
+            <div *ngIf="errorMessage" class="error-message">{{errorMessage}}</div>
+            <button type="submit" [disabled]="!signupForm.valid" class="btn">Sign Up</button>
+            <div class="register-link">
+                <p>Already have an account? <a routerLink="/login">Login</a></p>
+            </div>
+        </form>
+    </div>
+    <script src="signup.js"></script>
+</div>
+<router-outlet></router-outlet>

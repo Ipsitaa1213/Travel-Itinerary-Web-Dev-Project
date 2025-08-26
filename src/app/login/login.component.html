@@ -1,0 +1,34 @@
+<div class="login-container">
+  <header>
+    <div class="nav__logo">
+      
+      <a routerLink="/home" class="logo">Chala<span>Jibaa</span></a>
+    </div>
+  </header>
+  <div class="wrapper">
+    <h1>Login</h1>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" id="login-form">
+      <div class="input-box">
+        <input type="email" formControlName="email" placeholder="Email">
+        <i class='bx bxs-user'></i>
+        <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="error-message">
+          Please enter a valid email
+        </div>
+      </div>
+      <div class="input-box">
+        <input type="password" formControlName="password" placeholder="Password">
+        <i class='bx bxs-lock-alt'></i>
+        <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="error-message">
+          Password is required
+        </div>
+      </div>
+      <div *ngIf="errorMessage" class="error-message">{{errorMessage}}</div>
+      <button type="submit" [disabled]="!loginForm.valid" class="btn">Login</button>
+      <div class="register-link">
+        <p>Don't have an account? <a routerLink="/signup">Sign Up</a></p>
+      </div>
+    </form>
+  </div>
+  <script src="login.js"></script>
+</div>
+<router-outlet></router-outlet>

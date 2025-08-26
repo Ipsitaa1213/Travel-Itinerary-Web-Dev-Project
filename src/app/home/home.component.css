@@ -1,0 +1,97 @@
+.profile-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  .dropdown-item {
+    cursor: pointer;
+  }
+  
+  .dropdown-item:active {
+    background-color: #0d6efd;
+  }
+
+.booking-modal,
+.payment-success-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  z-index: 1000;
+  text-align: center;
+}
+
+.booking-card, 
+.payment-success-card {
+  padding: 20px;
+}
+
+.pay-btn {
+  background-color: green;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.close-btn {
+  background-color: red;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.footer {
+  background-color: #2c3e50; /* Dark background color */
+  color: #ecf0f1; /* Light text color */
+  padding: 40px 0; /* Padding for top and bottom */
+}
+
+.footer__container {
+  max-width: 1200px; /* Maximum width for the container */
+  margin: 0 auto; /* Center the container */
+  padding: 0 20px; /* Padding for left and right */
+}
+
+.footer__col {
+  text-align: center; /* Center-align the content */
+}
+
+.footer__logo .logo {
+  font-size: 28px; /* Logo font size */
+  font-weight: bold; /* Bold text for the logo */
+  color: #ecf0f1; /* Light text color */
+  text-decoration: none; /* Remove underline from the link */
+}
+
+.footer__logo .logo span {
+  color: #e67e22; /* Accent color for the span inside the logo */
+}
+
+.footer p {
+  font-size: 16px; /* Paragraph font size */
+  line-height: 1.6; /* Line height for better readability */
+  margin-top: 15px; /* Space between logo and paragraph */
+  max-width: 600px; /* Limit paragraph width */
+  margin-left: auto; /* Center the paragraph */
+  margin-right: auto;
+}
+
+/* Hover effect for the logo */
+.footer__logo .logo:hover {
+  opacity: 0.8; /* Slight fade on hover */
+}

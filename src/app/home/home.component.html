@@ -1,0 +1,211 @@
+
+  <nav>
+    <div class="nav__header">
+      <!--div class="nav__logo">
+          <a href="#" class="logo">Chala<span>Jibaa</span></a>
+        </div-->
+      <!--div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div-->
+      <div class="video-logo-container">
+        <video class="video-logo" autoplay muted loop>
+          <source src="/assets/video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <ul class="nav__links" id="nav-links">
+
+
+      
+      <li><a (click)="scrollToSection('destination')" [style.cursor]="'pointer'">Destinations</a></li>
+      <li><a (click)="scrollToSection('package')" [style.cursor]="'pointer'">Packages</a></li>
+      <ng-container *ngIf="!isLoggedIn; else loggedInNav">
+        <li><a routerLink="/login">Login</a></li>
+        <li><a routerLink="/signup">Sign Up</a></li>
+      </ng-container>
+      <ng-template #loggedInNav>
+        <li class="nav-item dropdown">
+          <div class="profile-circle" (click)="toggleDropdown()" #profileBtn>
+            {{ userInitial }}
+          </div>
+          <ul class="dropdown-menu dropdown-menu-end" [class.show]="isDropdownOpen">
+            <li><a class="dropdown-item" (click)="logout()">
+              <i class="ri-logout-box-line me-2"></i>Logout
+            </a></li>
+          </ul>
+        </li>
+      </ng-template>
+    </ul>
+  </nav>
+  <header class="header" id="login">
+    <div class="section__container header__container">
+      <h1>Explore<br /><span>The Best Side.</span></h1>
+      <p>Lets make memory.</p>
+      <form action="/">
+        <div class="input__group">
+          <span><i class="ri-map-2-fill"></i></span>
+          <input type="text" placeholder="Where are you going?" />
+        </div>
+        <div class="input__group">
+          <span><i class="ri-map-pin-2-fill"></i></span>
+          <input type="text" placeholder="Location" />
+        </div>
+        <!---div class="input__group">
+            <span><i class="ri-list-ordered-2"></i></span>
+            <input type="text" placeholder="Tout type" />
+          </div--->
+        <div class="input__group">
+          <button class="btn">Search</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <section class="section__container feature__container" id="service">
+    <div class="feature__card">
+      <img src="/assets/BBSR.jpg" alt="Bhubaneswar" />
+      <div>
+        <h4>Bhubaneswar</h4>
+        <p>A symphony of spirituality and architectural brilliance.</p>
+      </div>
+    </div>
+    <div class="feature__card">
+      <img src="/assets/Puri.jpg" alt="Puri" />
+      <div>
+        <h4>Puri</h4>
+        <p>Green Puri, Clean Puri.</p>
+      </div>
+    </div>
+    <div class="feature__card">
+      <img src="/assets/Koraput.jpg" alt="Koraput" />
+      <div>
+        <h4>Koraput</h4>
+        <p>Where nature and culture intertwine in perfect harmony.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="destination" id="destination">
+    <div class="section__container destination__container">
+      <h2 class="section__header">Top Destinations</h2>
+      <p class="section__description">
+        Find out what are the best destinations in Odisha
+      </p>
+      <div class="destination__grid">
+        <div class="destination__card">
+          <img src="/assets/top1jaga.jpg" alt="destination" />
+          <div class="destination__content">Jaganath Temple, Puri</div>
+        </div>
+        <div class="destination__card">
+          <img src="/assets/top2deomali.jpg" alt="destination" />
+          <div class="destination__content">Deomali Hill Top, Koraput</div>
+        </div>
+        <div class="destination__card">
+          <img src="/assets/top3jirang.jpg" alt="destination" />
+          <div class="destination__content">Jirang Monestry, Chandragiri</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section__container package__container" id="package">
+    <h2 class="section__header">Featured Packages</h2>
+    <p class="section__description">
+      We will help you find the trip that's perfect for you!
+    </p>
+    <div class="package__grid">
+      <div class="package__card">
+        <img src="/assets/package1.jpg" alt="package" />
+        <div class="package__card__details">
+          <h4>Odisha's Golden Triangle</h4>
+          <p>A classic route covering Puri, Konark, and Bhubaneswar.</p>
+          <div>
+            <button class="btn" (click)="openBookingModal('Odisha\'s Golden Triangle', 'A classic route covering Puri, Konark, and Bhubaneswar.', 130)">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="package__card">
+        <img src="/assets/package2.jpg" alt="package" />
+        <div class="package__card__details">
+          <h4>Jagannath Darshan</h4>
+          <p>Focuses on the Puri Jagannath Temple.</p>
+          <div>
+            <button class="btn" (click)="openBookingModal('Jagannath Darshan', 'Focuses on the Puri Jagannath Temple.', 150)">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="package__card">
+        <img src="/assets/package3.jpg" alt="package" />
+        <div class="package__card__details">
+          <h4>Coastal Odisha Delights</h4>
+          <p>Highlights the beautiful beaches and coastal areas.</p>
+          <div>
+            <button class="btn" (click)="openBookingModal('Coastal Odisha Delights', 'Highlights the beautiful beaches and coastal areas.', 110)">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="package__grid">
+      <div class="package__card">
+        <img src="/assets/package4.jpg" alt="package" />
+        <div class="package__card__details">
+          <h4>Kalinga Heritage Tour</h4>
+          <p>Explores historical sites related to the ancient Kalinga kingdom.</p>
+          <div>
+            <button class="btn" (click)="openBookingModal('Kalinga Heritage Tour', 'Explores historical sites related to the ancient Kalinga kingdom.', 130)">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="package__card">
+        <img src="/assets/package5.jpg" alt="package" />
+        <div class="package__card__details">
+          <h4>Odisha Wildlife Safari</h4>
+          <p>Includes visits to national parks and wildlife sanctuaries.</p>
+          <div>
+            <button class="btn" (click)="openBookingModal('Odisha Wildlife Safari', 'Includes visits to national parks and wildlife sanctuaries', 110)">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Start /n changes booking function-->
+<div *ngIf="isBookingVisible" class="booking-modal">
+  <div class="booking-card">
+    <h3>{{ selectedPackage?.title }}</h3>
+    <p>{{ selectedPackage?.description }}</p>
+    <h4>Price: {{ selectedPackage?.price }}</h4>
+    <button class="btn pay-btn" (click)="completeBooking()">Pay</button>
+    <button class="btn close-btn" (click)="closeBookingModal()">Close</button>
+  </div>
+</div>
+
+<!-- for payment -->
+<div *ngIf="isPaymentSuccessful" class="payment-success-modal">
+  <div class="payment-success-card">
+    <h3>Payment Done!</h3>
+    <p>Your booking is complete.</p>
+    <button class="btn close-btn" (click)="closePaymentModal()">OK</button>
+  </div>
+</div>
+<!-- end -->
+  </section>
+
+  <footer class="footer">
+    <div class="section__container footer__container">
+      <div class="footer__col">
+        <div class="footer__logo">
+          <a href="#" class="logo">Chala<span>Jibaa</span></a>
+        </div>
+        <p>
+          Explore the Odisha's best destinations, enjoy unbeatable prices, and
+          book your perfect getaway instantly.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="main.js"></script>
+
+<router-outlet></router-outlet>
